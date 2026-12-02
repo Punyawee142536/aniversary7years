@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8f0">
+<title>Bank & Earn — Our Little Story</title>
+<style>
+:root{
+  --pink:#ff8fb3;--pink2:#ffd1df;--cream:#fff8f5;--ink:#59434d;
+  --purple:#b7a4e8;--shadow:0 18px 45px rgba(180,105,135,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:ui-rounded,"Segoe UI",Tahoma,sans-serif;color:var(--ink)}
+body{
+  min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(circle at 15% 15%,#fff 0 8%,transparent 28%),
+  linear-gradient(145deg,#fff4f7 0%,#ffe3ec 48%,#f1eaff 100%);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.45;pointer-events:none;animation:float 8s ease-in-out infinite}
+.orb1{width:180px;height:180px;background:#ffc6d8;top:5%;left:-65px}
+.orb2{width:230px;height:230px;background:#d9ceff;right:-90px;bottom:3%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-22px) translateX(12px)}}
+.app{width:min(100%,480px);position:relative;z-index:1}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;font-size:12px;letter-spacing:.12em;color:#a16d82;font-weight:800}
+.progress{height:7px;background:#ffffffa8;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 3px #d9a8b8}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9fbd,#c3a8f4);border-radius:99px;transition:width .6s ease}
+.card{
+  position:relative;min-height:690px;padding:26px 23px 22px;border:1px solid #ffffffc9;
+  border-radius:32px;background:linear-gradient(160deg,#ffffffed,#fff8f8e8);
+  box-shadow:var(--shadow),0 5px 15px #d98ca522;overflow:hidden;text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #f8d9e4;border-radius:25px;pointer-events:none}
+.scene-count{font-size:11px;color:#bd8297;font-weight:800;letter-spacing:.16em;margin:4px 0 8px}
+.stage{height:300px;width:100%;display:flex;align-items:center;justify-content:center;position:relative;perspective:900px}
+.pedestal{position:absolute;width:220px;height:42px;border-radius:50%;bottom:23px;background:radial-gradient(ellipse,#e9b5c8aa,#e9b5c800 70%);transform:rotateX(62deg)}
+.character{position:relative;width:190px;height:255px;transform-style:preserve-3d;animation:bob 3.2s ease-in-out infinite;z-index:2}
+@keyframes bob{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-11px) rotateY(7deg)}}
+.head{position:absolute;width:142px;height:146px;left:24px;top:12px;border-radius:48% 48% 45% 45%;background:linear-gradient(135deg,#ffdbbd,#f4b991 70%);box-shadow:inset -9px -8px 0 #df9e7e55, inset 7px 6px 0 #fff0d5;z-index:3}
+.hair{position:absolute;top:-8px;left:17px;width:111px;height:58px;background:linear-gradient(145deg,#5d3d3a,#2f2529);border-radius:65% 55% 25% 25%;clip-path:polygon(0 0,100% 0,96% 70%,83% 54%,72% 90%,60% 58%,48% 83%,34% 57%,20% 76%,8% 61%)}
+.ear{position:absolute;top:68px;width:23px;height:31px;background:#f2b58f;border-radius:50%;z-index:2}
+.ear.l{left:15px}.ear.r{right:15px}
+.glasses{position:absolute;top:67px;left:24px;width:96px;height:34px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.lens{width:42px;height:32px;border:3px solid #493b43;border-radius:13px 13px 17px 17px;background:#ffffff20;position:relative}
+.lens:after{content:"";position:absolute;right:5px;top:4px;width:8px;height:5px;border-radius:50%;background:#fff9}
+.bridge{height:3px;width:12px;background:#493b43}
+.eye{position:absolute;width:5px;height:8px;border-radius:50%;background:#493b43;top:11px;left:17px}
+.eye:after{content:"";position:absolute;width:2px;height:2px;background:white;top:1px;left:1px;border-radius:50%}
+.brow{position:absolute;top:56px;width:15px;height:3px;border-radius:9px;background:#6d4941;z-index:5}
+.brow.l{left:42px}.brow.r{right:42px}
+.blush{position:absolute;top:105px;width:19px;height:9px;border-radius:50%;background:#ef8d91aa;filter:blur(2px);z-index:4}
+.blush.l{left:23px}.blush.r{right:23px}
+.smile{position:absolute;top:111px;left:62px;width:19px;height:10px;border-bottom:3px solid #9b5559;border-radius:0 0 50% 50%;z-index:5}
+.neck{position:absolute;top:145px;left:80px;width:30px;height:27px;background:#efb48f;border-radius:8px;z-index:1}
+.body3d{position:absolute;top:157px;left:38px;width:114px;height:94px;border-radius:35px 35px 22px 22px;background:linear-gradient(130deg,#a8a0df,#7770b9);box-shadow:inset -10px -8px 0 #5b569955,inset 7px 5px 0 #ffffff55;z-index:2}
+.shirt{position:absolute;top:163px;left:85px;width:18px;height:70px;background:#fff1f5;clip-path:polygon(0 0,100% 0,50% 100%);z-index:3}
+.arm{position:absolute;top:166px;width:32px;height:75px;border-radius:22px;background:linear-gradient(90deg,#f6c19f,#e6a17e);z-index:1}
+.arm.l{left:22px;transform:rotate(18deg)}.arm.r{right:14px;transform:rotate(-17deg)}
+.hand{position:absolute;top:229px;width:29px;height:26px;border-radius:50%;background:#f4bb99;z-index:4}
+.hand.l{left:19px}.hand.r{right:10px}
+.character.wave .arm.r{transform-origin:top center;animation:wave .55s ease-in-out 5}
+@keyframes wave{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(-95deg)}}
+.character.sorry{animation:sad 2s ease-in-out infinite}
+@keyframes sad{0%,100%{transform:translateY(0) rotateZ(0)}50%{transform:translateY(5px) rotateZ(-3deg)}}
+.heart-big{position:absolute;font-size:66px;top:2px;right:25px;filter:drop-shadow(0 8px 7px #f5a4be88);animation:heartBeat 1.2s infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.float-heart{position:absolute;bottom:38px;font-size:22px;animation:rise 4.5s linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(20px) scale(.6);opacity:0}15%{opacity:.8}100%{transform:translateY(-280px) rotate(25deg) scale(1.25);opacity:0}}
+.sparkle{position:absolute;font-size:23px;animation:twinkle 2s infinite}
+@keyframes twinkle{50%{transform:scale(.5) rotate(40deg);opacity:.35}}
+.copy{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:2}
+h1{font-size:clamp(25px,7vw,34px);line-height:1.25;margin:5px 0 12px;color:#a84e72;letter-spacing:-.03em}
+p{font-size:15px;line-height:1.85;margin:0 auto;max-width:340px;color:#765966}
+.script{font-size:12px;color:#c1849b;letter-spacing:.12em;font-weight:800;margin-bottom:6px}
+.actions{display:flex;gap:10px;width:100%;margin-top:auto;padding-top:18px;z-index:2}
+button{font:inherit;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+.primary{flex:1;padding:15px 20px;border-radius:18px;color:white;font-weight:800;background:linear-gradient(135deg,#ff9fbd,#e77da4);box-shadow:0 8px 18px #e98aaa55}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px #e98aaa66}
+.secondary{padding:14px 16px;border-radius:17px;background:#fff0f5;color:#b66c88;font-weight:700}
+.sound{position:absolute;right:22px;top:20px;border-radius:50%;width:37px;height:37px;background:#fff0f5;color:#bd7590;z-index:4;font-size:16px}
+.gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;width:100%;margin:16px 0 8px;z-index:2}
+.gift{padding:13px 8px 15px;border-radius:22px;background:linear-gradient(150deg,#fff,#fff0f5);border:2px solid #f7d6e2;box-shadow:0 8px 20px #d998b51c}
+.gift:hover{transform:translateY(-5px) rotate(-1deg);border-color:#f39ab8}
+.gift.selected{border-color:#d58edc;background:#fff0ff;box-shadow:0 0 0 4px #d9b2ec55}
+.gift-emoji{font-size:58px;display:block;filter:drop-shadow(0 8px 5px #bd8aa244);animation:giftBob 2.5s infinite}
+@keyframes giftBob{50%{transform:translateY(-7px) rotate(4deg)}}
+.gift strong{display:block;color:#a84e72;font-size:18px;margin:6px 0 2px}
+.gift small{color:#a77e8e;font-size:11px}
+.choice-note{font-size:13px;min-height:25px;color:#a45d7a;font-weight:700;margin:4px 0}
+.final-icon{font-size:75px;animation:pop .7s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.confetti{position:fixed;top:-15px;width:9px;height:14px;border-radius:2px;z-index:10;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.hidden{display:none!important}
+.fade{animation:fade .55s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.footer{font-size:10px;color:#b78b9b;margin-top:12px;letter-spacing:.1em}
+
+/* Enhanced cinematic 3D character + first-person phone scene */
+.character{filter:drop-shadow(0 20px 14px #986b7a33);animation:bob 2.5s ease-in-out infinite,turn3d 7s ease-in-out infinite}
+@keyframes turn3d{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(2deg)}50%{transform:translateY(-13px) rotateY(13deg) rotateX(-2deg)}}
+.head{box-shadow:inset -13px -12px 0 #d88f7255,inset 10px 8px 0 #fff5df,0 14px 18px #9b6d5940}
+.hair{background:linear-gradient(135deg,#241c24,#76504a 45%,#30252b 78%);filter:drop-shadow(0 5px 4px #523b3b66)}
+.body3d{background:linear-gradient(115deg,#d3c9ff 0%,#9185d1 40%,#625b9d 100%);box-shadow:inset -13px -10px 0 #514b8955,inset 9px 7px 0 #ffffff66,0 10px 15px #6f659944}
+.lens{box-shadow:inset 0 3px 5px #fff9,0 3px 5px #493b4355}
+.eye{animation:blink 4.2s infinite}
+@keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.12)}}
+.character.wave .arm.r{animation:wave .5s ease-in-out 7}
+.character.sorry .head{transform:rotateX(9deg) translateY(5px)}
+.character.sorry .smile{width:14px;height:7px;border:0;border-top:3px solid #9b5559;border-radius:50%;top:116px}
+.phone-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1000px;overflow:hidden}
+.pov-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#fff8fb 0%,#f7dce8 65%,#e9d9f1 100%)}
+.phone{position:relative;width:220px;height:285px;border:8px solid #302c37;border-radius:29px;background:#181720;padding:7px;transform:rotateX(7deg) rotateY(-5deg) rotateZ(-2deg);box-shadow:0 25px 35px #58404d55, inset 0 0 0 1px #ffffff66;z-index:3;animation:phoneFloat 3.5s ease-in-out infinite}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) rotateX(7deg) rotateY(-5deg) rotateZ(-2deg)}50%{transform:translateY(-9px) rotateX(3deg) rotateY(4deg) rotateZ(1deg)}}
+.phone-screen{height:100%;border-radius:18px;background:linear-gradient(160deg,#fffafd,#ffe8f0);overflow:hidden;padding:15px 10px 10px;position:relative}
+.phone-notch{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:62px;height:12px;background:#28242d;border-radius:0 0 10px 10px;z-index:2}
+.phone-status{font-size:8px;text-align:left;color:#9a7284;margin-bottom:12px;padding-left:3px}
+.phone-title{font-size:12px;font-weight:900;color:#a84e72;margin:5px 0 3px}
+.phone-sub{font-size:8px;color:#967786;margin-bottom:10px}
+.phone-choice{width:100%;display:flex;align-items:center;gap:8px;padding:9px 8px;margin:7px 0;border-radius:12px;background:#fff;border:1.5px solid #f3cad9;text-align:left;color:#765466;box-shadow:0 4px 8px #c68aa51a}
+.phone-choice .food{font-size:23px}
+.phone-choice b{display:block;font-size:10px;color:#a84e72}
+.phone-choice small{font-size:8px;color:#a98b98}
+.phone-choice.selected{border-color:#b38cda;background:#f9efff;box-shadow:0 0 0 2px #d9b8ef66}
+.phone-confirm{width:100%;border-radius:12px;background:linear-gradient(90deg,#f59cba,#d89bd7);color:white;padding:9px 4px;font-size:10px;font-weight:900;box-shadow:0 5px 10px #d58ca955}
+.phone-confirm:disabled{opacity:.38}
+.phone-hand{position:absolute;z-index:4;bottom:-20px;width:105px;height:135px;background:linear-gradient(115deg,#f8c9aa,#e7a783 70%,#cf8e76);border-radius:55px 55px 22px 22px;box-shadow:inset -9px -5px 0 #b9796855,0 15px 20px #8b596033}
+.phone-hand.left{left:-13px;transform:rotate(27deg)}
+.phone-hand.right{right:-13px;transform:rotate(-27deg)}
+.phone-hand:before{content:"";position:absolute;top:-26px;left:35px;width:31px;height:75px;border-radius:20px;background:linear-gradient(90deg,#f8cfb1,#d99478);transform:rotate(-12deg);box-shadow:inset -4px -3px 0 #c9867055}
+.phone-hand.right:before{left:38px;transform:rotate(20deg)}
+.phone-hint{position:absolute;bottom:9px;left:0;right:0;font-size:9px;color:#9e7184;z-index:5;font-weight:800;letter-spacing:.06em}
+.envelope-flight{position:absolute;z-index:9;font-size:78px;left:50%;top:48%;transform:translate(-50%,-50%);filter:drop-shadow(0 16px 12px #986d8744);animation:mailFly 2.2s cubic-bezier(.18,.75,.28,1) forwards}
+@keyframes mailFly{0%{transform:translate(-50%,30%) scale(.35) rotate(-18deg);opacity:0}18%{opacity:1}55%{transform:translate(15%,-65%) scale(1.2) rotate(14deg)}100%{transform:translate(220%,-250%) scale(.25) rotate(35deg);opacity:0}}
+.envelope-open{font-size:92px;animation:envelopePop .8s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes envelopePop{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.mail-trail{position:absolute;z-index:8;font-size:22px;animation:trailUp 1.5s ease-out forwards}
+@keyframes trailUp{to{transform:translateY(-150px) scale(1.8);opacity:0}}
+
+@media(max-width:390px){body{padding:10px}.card{min-height:660px;padding:22px 17px 18px}.stage{height:275px}.character{transform:scale(.92)}.gift-emoji{font-size:50px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* ===== PIXAR-STYLE BOY ===== */
+.k-head{position:absolute;width:150px;height:140px;left:20px;top:4px;border-radius:50% 50% 47% 47%/54% 54% 46% 46%;background:radial-gradient(circle at 35% 30%,#ffe3c8,#f7bd96 62%,#e8a07c);box-shadow:inset -10px -9px 14px #d98f6c66,0 12px 16px #9b6d5933;z-index:5;transition:transform .4s}
+.k-hair{position:absolute;top:-16px;left:-8px;width:166px;height:84px;background:linear-gradient(140deg,#8a5a3f,#4a2c22 70%);clip-path:polygon(0 100%,0 40%,6% 14%,50% 0,94% 14%,100% 40%,100% 85%,90% 62%,76% 70%,60% 48%,42% 66%,26% 52%,14% 76%);z-index:6}
+.k-curl{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a06c4c,#4d2e24);z-index:6}
+.k-ear{position:absolute;top:72px;width:22px;height:30px;border-radius:50%;background:#f0aa86;z-index:2}
+.k-ear.l{left:10px}.k-ear.r{right:10px}
+.k-brow{position:absolute;top:38px;width:26px;height:6px;border-radius:9px;background:#5a3426;z-index:7;transition:transform .3s}
+.k-brow.l{left:30px}.k-brow.r{right:30px}
+.k-eye{position:absolute;top:56px;width:36px;height:42px;border-radius:50%;background:#fff;box-shadow:inset 0 -4px 6px #0000001f;z-index:5;overflow:hidden;animation:blink 4.2s infinite}
+.k-eye.l{left:28px}.k-eye.r{right:28px}
+.k-eye i{position:absolute;left:9px;top:10px;width:22px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#8a5a38 0 30%,#4b2a1a 75%)}
+.k-eye i:before{content:"";position:absolute;inset:7px 6px;border-radius:50%;background:#1a0f10}
+.k-eye i:after{content:"";position:absolute;width:8px;height:8px;top:3px;left:4px;border-radius:50%;background:#fff}
+.k-lens{position:absolute;top:50px;width:48px;height:54px;border:3px solid #493b43;border-radius:50%;background:#ffffff18;box-shadow:inset 0 3px 5px #fff8;z-index:7}
+.k-bridge{position:absolute;top:74px;left:70px;width:10px;height:3px;background:#493b43;z-index:7}
+.k-blush{position:absolute;top:98px;width:26px;height:15px;border-radius:50%;background:#ff7f8a88;filter:blur(3px);z-index:6}
+.k-blush.l{left:12px}.k-blush.r{right:12px}
+.k-nose{position:absolute;top:96px;left:70px;width:10px;height:7px;border-radius:50%;background:#e59a7c;z-index:6}
+.k-mouth{position:absolute;left:55px;top:108px;width:40px;height:22px;background:#7b2f3b;border-radius:4px 4px 22px 22px;overflow:hidden;z-index:6}
+.k-mouth:before{content:"";position:absolute;top:0;left:3px;right:3px;height:8px;background:#fff;border-radius:0 0 5px 5px}
+.k-mouth:after{content:"";position:absolute;bottom:-4px;left:10px;width:20px;height:12px;border-radius:50%;background:#ee7f8e}
+.character.sorry .k-head{transform:rotate(-3deg) translateY(4px)}
+.character.sorry .k-brow.l{transform:rotate(-14deg)}
+.character.sorry .k-brow.r{transform:rotate(14deg)}
+.character.sorry .k-mouth{width:22px;height:10px;left:64px;top:118px;background:transparent;border-top:4px solid #9b5559;border-radius:50% 50% 0 0}
+.character.sorry .k-mouth:before,.character.sorry .k-mouth:after{display:none}
+.k-shorts{position:absolute;top:198px;left:54px;width:82px;height:30px;border-radius:6px 6px 16px 16px;background:linear-gradient(120deg,#5a8bd0,#2f5590);box-shadow:inset 0 -4px 0 #0002;z-index:1}
+.k-shirt{position:absolute;top:140px;left:50px;width:90px;height:66px;border-radius:30px 30px 14px 14px;background:linear-gradient(130deg,#fff,#e4e1ef);box-shadow:inset -8px -6px 0 #b5aed244,0 8px 10px #6f659933;z-index:3}
+.k-collar{position:absolute;top:138px;left:73px;width:44px;height:20px;border:5px solid #213c68;border-top:0;border-radius:0 0 24px 24px;background:#f0a984;z-index:4}
+.k-leg{position:absolute;top:224px;width:22px;height:22px;background:linear-gradient(90deg,#f6c19f,#e1a07c);border-radius:0 0 8px 8px}
+.k-leg.l{left:66px}.k-leg.r{left:102px}
+.k-leg:after{content:"";position:absolute;bottom:-8px;left:-6px;width:34px;height:16px;border-radius:15px 15px 8px 8px;background:#f4f4f6;border-bottom:5px solid #3a3a42}
+.k-arm{position:absolute;top:146px;width:24px;height:54px;border-radius:12px;background:linear-gradient(#fff 0 36%,#213c68 36% 48%,#f2b08c 48%);z-index:4;transform-origin:top center}
+.k-arm.l{left:32px;transform:rotate(16deg)}
+.k-arm.r{right:32px;transform:rotate(-16deg)}
+.k-arm:after{content:"";position:absolute;bottom:-9px;left:0;width:24px;height:22px;border-radius:50%;background:#f4bb99}
+.character.wave .k-arm.r{animation:wave2 .5s ease-in-out 7}
+@keyframes wave2{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-120deg)}}
+
+/* phone choice: big, no inner frame */
+.stage.big{height:440px}
+.phone{width:250px;height:345px}
+.phone-status{font-size:10px}.phone-title{font-size:16px}.phone-sub{font-size:12px;margin-bottom:14px}
+.phone-choice{padding:13px 11px;margin:10px 0;border-radius:16px}
+.phone-choice .food{font-size:32px}.phone-choice b{font-size:14px}.phone-choice small{font-size:10px}
+.phone-confirm{padding:13px 4px;font-size:14px;border-radius:15px;margin-top:6px}
+.phone-scene{overflow:visible}
+</style>
+</head>
+<body>
+<div class="bg-orb orb1"></div><div class="bg-orb orb2"></div>
+<main class="app">
+  <div class="topline"><span>BANK ♡ EARN</span><span id="stepLabel">OUR LITTLE STORY</span></div>
+  <div class="progress"><span id="progress"></span></div>
+  <section class="card" id="card">
+    <button class="sound" id="soundBtn" aria-label="เปิดหรือปิดเสียง" title="เปิด/ปิดเสียง">♫</button>
+    <div class="scene-count" id="sceneCount">A LITTLE SURPRISE FOR YOU</div>
+    <div class="stage" id="stage">
+      <div class="pedestal"></div>
+      <div class="character wave" id="boy" aria-label="ตัวการ์ตูนผู้ชายใส่แว่น">
+        <div class="k-ear l"></div><div class="k-ear r"></div>
+        <div class="k-shorts"></div><div class="k-leg l"></div><div class="k-leg r"></div>
+        <div class="k-shirt"></div><div class="k-collar"></div>
+        <div class="k-arm l"></div><div class="k-arm r"></div>
+        <div class="k-head">
+          <div class="k-hair"></div>
+          <i class="k-curl" style="top:-26px;left:20px"></i><i class="k-curl" style="top:-32px;left:56px"></i><i class="k-curl" style="top:-26px;left:92px"></i>
+          <i class="k-curl" style="top:-4px;left:-12px"></i><i class="k-curl" style="top:-4px;right:-12px"></i>
+          <div class="k-brow l"></div><div class="k-brow r"></div>
+          <div class="k-eye l"><i></i></div><div class="k-eye r"><i></i></div>
+          <div class="k-lens" style="left:22px"></div><div class="k-lens" style="right:22px"></div><div class="k-bridge"></div>
+          <div class="k-blush l"></div><div class="k-blush r"></div><div class="k-nose"></div><div class="k-mouth"></div>
+        </div>
+      </div>
+      <span class="sparkle" style="left:12%;top:45px">✦</span><span class="sparkle" style="right:12%;bottom:70px;animation-delay:.8s">✧</span>
+      <span class="float-heart" style="left:15%;animation-delay:.2s">💗</span>
+      <span class="float-heart" style="right:17%;animation-delay:1.7s">💕</span>
+    </div>
+    <div class="copy" id="copy">
+      <div class="script" id="eyebrow">TO MY FAVORITE PERSON</div>
+      <h1 id="heading">ฮัลโหลลล ที่รักกก 💗</h1>
+      <p id="message">มีคนใส่แว่นคนหนึ่ง… อยากมีอะไรจะบอกเธอหน่อย</p>
+    </div>
+    <div class="actions" id="actions">
+      <button class="primary" id="nextBtn">กดเพื่อไปต่อ →</button>
+    </div>
+  </section>
+  <div class="footer">MADE WITH LOVE · BANK & EARN</div>
+</main>
+<script>
+const scenes = [
+ {label:"HELLO, MY LOVE",eyebrow:"TO MY FAVORITE PERSON",title:"ฮัลโหลลล ที่รักกก 💗",message:"มีคนใส่แว่นคนหนึ่ง… อยากมีอะไรจะบอกเธอหน่อย",pose:"wave",emoji:""},
+ {label:"HAPPY ANNIVERSARY",eyebrow:"OUR SPECIAL DAY",title:"สุขสันต์วันครบรอบนะ 💐",message:"ขอบคุณที่เข้ามาเป็นความสุข เป็นรอยยิ้ม และเป็นคนพิเศษในทุก ๆ วันของเค้า",pose:"",emoji:"💐"},
+ {label:"I'M SORRY",eyebrow:"A LITTLE APOLOGY",title:"เค้าขอโทษนะ 🥺",message:"ขอโทษที่บางครั้งดื้อ งอแง หรือทำตัวไม่น่ารักใส่เธอ ขอบคุณที่ยังเข้าใจและอยู่ข้าง ๆ กันนะ",pose:"sorry",emoji:"🥺"},
+ {label:"I LOVE YOU",eyebrow:"ALWAYS AND FOREVER",title:"รักเธอที่สุดเลย ❤️",message:"ไม่ว่าจะผ่านไปอีกกี่วัน เค้าก็ยังอยากจับมือเธอ เดินไปด้วยกันแบบนี้เรื่อย ๆ นะ",pose:"",emoji:"❤️"},
+ {label:"A LITTLE SURPRISE",eyebrow:"JUST FOR YOU",title:"มีของขวัญให้ด้วยนะ 🎁",message:"วันนี้อยากให้เธอได้เลือกสิ่งที่อยากกิน อยากไป และมีความสุขที่สุด… พร้อมหรือยังเอ่ย?",pose:"",emoji:"🎁"}
+];
+let current=0, chosen="", soundOn=false, audioCtx=null;
+const $=id=>document.getElementById(id);
+const stageHTML=$("stage").innerHTML;
+function updateProgress(){ $("progress").style.width=((current+1)/6*100)+"%"; $("stepLabel").textContent=`${current+1} / 6`; }
+function showScene(n){
+ current=n; updateProgress();
+ const s=scenes[n];
+ $("stage").classList.remove("big");if(!$("boy"))$("stage").innerHTML=stageHTML;
+ $("sceneCount").textContent=`SCENE 0${n+1} · ${s.label}`;
+ $("eyebrow").textContent=s.eyebrow;$("heading").textContent=s.title;$("message").textContent=s.message;
+ $("boy").className="character "+(s.pose||"");
+ $("stage").classList.remove("hidden");
+ $("copy").classList.remove("hidden");
+ $("actions").innerHTML='<button class="primary" id="nextBtn">'+(n===4?'เลือกของขวัญเลย 💝':'กดเพื่อไปต่อ →')+'</button>';
+ $("nextBtn").onclick=()=>{playTone(520);if(current<4)showScene(current+1);else showChoice();};
+ $("card").classList.remove("fade");void $("card").offsetWidth;$("card").classList.add("fade");
+}
+function showChoice(){
+ current=5;updateProgress();
+ $("sceneCount").textContent="SCENE 06 · YOUR LITTLE DATE";
+ $("eyebrow").textContent="PICK OUR SHABU DATE";
+ $("heading").textContent="เลือกร้านให้เราหน่อยนะ 💗";
+ $("message").textContent="มุมมองของเธอ… เหมือนกำลังถือมือถือเลือกชาบูอยู่เลย";
+ $("copy").classList.add("hidden");
+ $("stage").classList.add("big");
+ $("stage").innerHTML=`
+ <div class="phone-scene">
+  <div class="phone">
+   <div class="phone-screen">
+    <div class="phone-notch"></div><div class="phone-status">9:41　●●●　100%</div>
+    <div class="phone-title">Bank ♡ Earn</div>
+    <div class="phone-sub">วันนี้เราไปกินชาบูร้านไหนดี?</div>
+    <button class="phone-choice" id="hanabi"><span class="food">🌸</span><span><b>HANABI</b><small>ชาบูอร่อย ๆ กับคนโปรด</small></span></button>
+    <button class="phone-choice" id="momo"><span class="food">🐻</span><span><b>MOMO</b><small>ชาบูมื้อพิเศษของเรา</small></span></button>
+    <button class="phone-confirm" id="confirmBtn" disabled>ตกลง 💗</button>
+   </div>
+  </div>
+  <div class="phone-hand left"></div><div class="phone-hand right"></div>
+ </div>`;
+ $("actions").innerHTML='<div class="choice-note" id="choiceNote">👆 แตะเลือกร้านบนหน้าจอมือถือ แล้วกด “ตกลง”</div>';
+ ["hanabi","momo"].forEach(id=>$(id).onclick=()=>{
+  chosen=id==="hanabi"?"Hanabi":"Momo";
+  document.querySelectorAll(".phone-choice").forEach(b=>b.classList.remove("selected"));
+  $(id).classList.add("selected");
+  $("choiceNote").textContent="เลือก "+chosen+" แล้ว! กดตกลงได้เลย 💕";
+  $("confirmBtn").disabled=false;playTone(660);
+ });
+ $("confirmBtn").onclick=()=>{if(chosen){playTone(780);sendLetter();}};
+ $("card").classList.remove("fade");void $("card").offsetWidth;$("card").classList.add("fade");
+}
+function sendLetter(){
+ $("sceneCount").textContent="SENDING A LITTLE LOVE";
+ $("stage").classList.remove("big");
+ $("stage").innerHTML='<div class="phone-scene"><div class="envelope-flight">💌</div><div class="phone-hint">SENDING YOUR CHOICE…</div></div>';
+ $("copy").classList.remove("hidden");
+ $("eyebrow").textContent="ONE LITTLE MESSAGE IS ON ITS WAY";
+ $("heading").textContent="ส่งคำตอบแล้วนะ 💌";
+ $("message").textContent="กำลังส่งจดหมายรักพร้อมคำตอบของเธอไปให้ Bank…";
+ $("actions").innerHTML='<div class="choice-note">✉️ ส่งความสุขไปหาอีกคนแล้ว…</div>';
+ confetti();
+ setTimeout(showFinal,2300);
+}
+function showFinal(){
+ $("sceneCount").textContent="OUR NEXT LITTLE DATE";
+ $("stage").classList.remove("big");
+ $("stage").innerHTML='<div class="phone-scene"><div class="envelope-open">💌</div><span class="sparkle" style="left:12%;top:40px">✦</span><span class="sparkle" style="right:12%;bottom:45px">✧</span></div>';
+ $("eyebrow").textContent="A DATE WITH MY FAVORITE PERSON";
+ $("heading").textContent="ถึง Bank แล้ว! 💗";
+ $("message").textContent="Earn เลือก "+chosen+" นะ! งั้นเราไปกินชาบูด้วยกันนะ สุขสันต์วันครบรอบ รักเธอที่สุดเลย — Bank ❤️";
+ $("actions").innerHTML='<button class="primary" id="againBtn">ย้อนดูเรื่องราวอีกครั้ง ↻</button>';
+ $("againBtn").onclick=()=>{chosen="";showScene(0);};
+ confetti();
+}
+function confetti(){
+ const symbols=["💗","💕","🌸","✨","💖"];
+ for(let i=0;i<42;i++){const el=document.createElement("div");el.className="confetti";el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+"vw";el.style.animationDuration=(3+Math.random()*3)+"s";el.style.animationDelay=Math.random()*1.5+"s";el.style.fontSize=(12+Math.random()*15)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),7500);}
+}
+function playTone(freq){
+ if(!soundOn)return;
+ try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.06,audioCtx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.24);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.25);}catch(e){}
+}
+$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"♫":"♪";$("soundBtn").title=soundOn?"ปิดเสียง":"เปิดเสียง";if(soundOn)playTone(660);};
+showScene(0);
+</script>
+</body>
+</html>
